@@ -236,7 +236,7 @@ const schedule=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};add
 const hash=location.hash.match(/^#s([0-7])$/);if(hash)jump(Number(hash[1]));addEventListener('visibilitychange',()=>{if(doc.hidden)stopClips()});
 })();
 </script><script>(()=>{
-const activeSite=location.origin==='https://wabarnajed.github.io'&&/^\/moudhi-khalid\/(?:index\.html)?$/.test(location.pathname)&&!new URLSearchParams(location.search).has('qa');
+const activeSite=((location.origin==='https://wabarnajed.github.io'&&/^\/moudhi-khalid\/(?:index\.html)?$/.test(location.pathname))||(['https://modhikhalid.sa','https://www.modhikhalid.sa'].includes(location.origin)&&/^\/(?:index\.html)?$/.test(location.pathname)))&&!new URLSearchParams(location.search).has('qa');
 const KEY='mk-site-metrics-optout-v1',SEEN='mk-site-seen-v1';let on=activeSite&&navigator.doNotTrack!=='1'&&navigator.globalPrivacyControl!==true;
 try{if(localStorage.getItem(KEY)==='1')on=false}catch{}
 const dlg=document.getElementById('privacy'),privacy=document.getElementById('privacy-open'),opt=document.getElementById('privacy-opt'),status=document.getElementById('privacy-status');
